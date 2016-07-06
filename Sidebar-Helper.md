@@ -1,0 +1,42 @@
+## Sidebar helpers
+
+Sidebar helpers is used to create the navigation in sidebars.
+
+### Syntax
+
+`sidebar_link(title, url|id)`
+
+```ruby
+<%= sidebar_link 'Posts', posts_path %>
+```
+would produce something like:
+
+
+```html
+<li>
+	<a href="/posts">Posts</a>
+</li>
+```
+
+The helper can also be used to create dropdowns in the sidebar. Pass a block.
+
+```ruby
+<%= sidebar_link 'User stuff', '#user-stuff' do %>
+	<%= sidebar_link 'All users', users_path %>
+	<%= sidebar_link 'Create user', new_user_path %>
+<% end %>
+```
+
+...would produce something like:
+
+```html
+<li>
+	<a href="#user-stuff" data-toggle="collapse">User stuff</a>
+	<ul id="user-stuff" class="submenu collapse">
+		<li><a href="/users">All users</a></li>
+		<li><a href="/users/new">Create user</a></li>
+	</ul>
+</li>
+```
+
+*NOTE: when passing a block to the helper the second argument should be a unique id (#myid) instead of an url*
