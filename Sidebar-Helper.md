@@ -3,8 +3,18 @@
 Sidebar helpers is used to create the navigation in sidebars.
 
 ### Syntax
+##### `sidebar(&block)`
 
-`sidebar_link(title, url|id)`
+Example: (`brand_url` is optimal)
+```ruby
+  <%= sidebar brand_url: root_path do %>
+    <%= sidebar_link 'Posts', posts_path %>
+    ...
+  <% end %>
+```
+
+
+##### `sidebar_link(title, url|id)`
 
 ```ruby
 <%= sidebar_link 'Posts', posts_path %>
