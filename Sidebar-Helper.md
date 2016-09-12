@@ -8,16 +8,16 @@ Sidebar helpers is used to create the navigation in sidebars.
 Example: (`brand_url` is optimal)
 ```ruby
   <%= sidebar brand_url: root_path do %>
-    <%= sidebar_link 'Posts', posts_path %>
+    <%= sidebar_item 'Posts', posts_path %>
     ...
   <% end %>
 ```
 
 
-##### `sidebar_link(title, url|id)`
+##### `sidebar_item(title, url|id)`
 
 ```ruby
-<%= sidebar_link 'Posts', posts_path %>
+<%= sidebar_item 'Posts', posts_path %>
 ```
 would produce something like:
 
@@ -31,9 +31,9 @@ would produce something like:
 The helper can also be used to create dropdowns in the sidebar. Pass a block.
 
 ```ruby
-<%= sidebar_link 'User stuff', '#user-stuff' do %>
-	<%= sidebar_link 'All users', users_path %>
-	<%= sidebar_link 'Create user', new_user_path %>
+<%= sidebar_item 'User stuff', '#user-stuff' do %>
+	<%= sidebar_item 'All users', users_path %>
+	<%= sidebar_item 'Create user', new_user_path %>
 <% end %>
 ```
 
