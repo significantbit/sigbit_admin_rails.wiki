@@ -29,6 +29,8 @@ Example
 <%= page_header 'Listing Posts', breadcrumbs: [link_to('This', root_path), 'is', 'an', 'example'] %>
 ```
 
+**breadcrumbs_position**: select where breadcrumbs should be generated (`'top'`|`'bottom'`) (default: `'top'`)
+
 **&block**: Method takes a block that will be append after the (default) `col-xs-12` div.
 
 Example usage:
